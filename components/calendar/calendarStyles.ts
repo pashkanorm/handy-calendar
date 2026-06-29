@@ -1,0 +1,297 @@
+import { StyleSheet } from "react-native";
+
+export const calendarStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+  },
+  monthNavigation: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: 20,
+    backgroundColor: "#f5f5f5",
+  },
+  navButton: {
+    backgroundColor: "#333",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 4,
+  },
+  navButtonText: {
+    color: "#fff",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  monthText: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#333",
+  },
+  monthTextActive: {
+    borderColor: "#1d23d7",
+    borderWidth: 2,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  editModeHeader: {
+    backgroundColor: "#fff3cd",
+    padding: 12,
+    borderBottomWidth: 2,
+    borderBottomColor: "#ffc107",
+  },
+  editModeTitle: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#333",
+    marginBottom: 4,
+  },
+  errorMessage: {
+    fontSize: 12,
+    color: "#d32f2f",
+    marginBottom: 8,
+    fontWeight: "500",
+  },
+  editModeButtons: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    gap: 8,
+  },
+  editModeButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: "#ccc",
+    borderRadius: 4,
+  },
+  editModeButtonDisabled: {
+    opacity: 0.5,
+  },
+  editModeButtonText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#333",
+  },
+  applyButtonActive: {
+    backgroundColor: "#4ECDC4",
+    opacity: 1,
+  },
+  applyButtonTextActive: {
+    color: "#fff",
+  },
+  legend: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 12,
+    backgroundColor: "#f9f9f9",
+    borderBottomWidth: 1,
+    borderBottomColor: "#eee",
+    gap: 16,
+  },
+  editButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: "#333",
+    borderRadius: 4,
+  },
+  editButtonText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#fff",
+  },
+  legendItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginHorizontal: 8,
+  },
+  legendColor: {
+    width: 12,
+    height: 12,
+    borderRadius: 2,
+    marginRight: 6,
+  },
+  legendText: {
+    fontSize: 12,
+    color: "#666",
+  },
+  weekdayRow: {
+    flexDirection: "row",
+    backgroundColor: "#fafafa",
+    borderBottomWidth: 1,
+    borderBottomColor: "#eee",
+  },
+  weekdayText: {
+    textAlign: "center",
+    paddingVertical: 8,
+    fontSize: 12,
+    fontWeight: "bold",
+    color: "#666",
+  },
+  dayCell: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  currentMonthCell: {
+    backgroundColor: "#fff",
+  },
+  inactiveDayCell: {
+    opacity: 0.5,
+  },
+  dayContent: {
+    flex: 1,
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 4,
+    margin: 2,
+  },
+  dayText: {
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "flex-end",
+  },
+  modalContent: {
+    backgroundColor: "#fff",
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingBottom: 20,
+    maxHeight: "80%",
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: "#eee",
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#333",
+  },
+  closeButton: {
+    fontSize: 24,
+    color: "#666",
+    fontWeight: "bold",
+  },
+  pickerContainer: {
+    flexDirection: "row",
+    height: 250,
+  },
+  monthScroll: {
+    flex: 1,
+    borderRightWidth: 1,
+    borderRightColor: "#eee",
+  },
+  yearScroll: {
+    flex: 1,
+  },
+  pickerItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    justifyContent: "center",
+    alignItems: "center",
+    borderBottomWidth: 1,
+    borderBottomColor: "#f0f0f0",
+  },
+  selectedPickerItem: {
+    backgroundColor: "#f0f8ff",
+  },
+  pickerItemText: {
+    fontSize: 16,
+    color: "#666",
+  },
+  selectedPickerItemText: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#333",
+  },
+  modalConfirmButton: {
+    backgroundColor: "#333",
+    marginHorizontal: 20,
+    marginTop: 16,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  modalConfirmButtonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  confirmModalContent: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    padding: 20,
+    marginHorizontal: 20,
+    alignItems: "center",
+  },
+  confirmModalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  confirmModalTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#333",
+    marginBottom: 12,
+  },
+  confirmModalText: {
+    fontSize: 14,
+    color: "#666",
+    textAlign: "center",
+    marginBottom: 20,
+    lineHeight: 20,
+  },
+  confirmModalButtons: {
+    flexDirection: "row",
+    gap: 10,
+    width: "100%",
+  },
+  confirmModalButton: {
+    flex: 1,
+    paddingVertical: 10,
+    borderRadius: 6,
+    backgroundColor: "#ddd",
+    alignItems: "center",
+  },
+  confirmModalButtonText: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#333",
+  },
+  confirmButtonPrimary: {
+    backgroundColor: "#4ECDC4",
+  },
+  confirmButtonPrimaryText: {
+    color: "#fff",
+  },
+  loadingOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.6)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  loadingContainer: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    padding: 30,
+    alignItems: "center",
+    width: 200,
+  },
+  loadingText: {
+    marginTop: 16,
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#333",
+  },
+});
