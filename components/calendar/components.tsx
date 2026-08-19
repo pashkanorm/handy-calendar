@@ -1,13 +1,20 @@
-import React, { memo } from "react";
+import React, { memo, useEffect, useRef } from "react";
 import {
-  FlatList,
-  Modal,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
+    Animated,
+    Easing,
+    FlatList,
+    Modal,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { calendarStyles as styles } from "./calendarStyles";
+
+const AnimatedView = Animated.createAnimatedComponent(View);
+const SPECIAL_COLOR = "#FF90C6";
+const SPECIAL_ROSE_GOLD_COLOR = "#B76E79";
+const SPECIAL_TEXT_COLOR = "#fff";
 
 interface CalendarHeaderProps {
   monthName: string;
@@ -126,11 +133,143 @@ export function Legend({
   );
 }
 
+interface SpecialDayEffectsProps {
+  daySize: number;
+  specialEffects: CalendarEffectProps[];
+}
+
+function SpecialDayEffects({
+  daySize,
+  specialEffects,
+}: SpecialDayEffectsProps) {
+  const glow = useRef(new Animated.Value(0)).current;
+  const phase = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const glowLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(glow, {
+          toValue: 1,
+          duration: 1200,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.timing(glow, {
+          toValue: 0,
+          duration: 1200,
+          easing: Easing.inOut(Easing.quad),
+          useNativeDriver: true,
+        }),
+      ]),
+    );
+
+    const phaseLoop = Animated.loop(
+      Animated.timing(phase, {
+        toValue: 1,
+        duration: 3200,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    );
+
+    glowLoop.start();
+    phaseLoop.start();
+
+    return () => {
+      glowLoop.stop();
+      phaseLoop.stop();
+    };
+  }, [glow, phase]);
+
+  return (
+    <Animated.View style={styles.specialHeartContainer}>
+      {specialEffects.map((effect) => {
+        const effectOffset = effect.delay / 3200;
+        const effectPhase = Animated.modulo(
+          Animated.add(phase, effectOffset),
+          1,
+        );
+
+        const iconSize = effect.type === "star" ? 18 : 22;
+        const minOffset = -iconSize / 2;
+        const maxOffset = daySize - iconSize / 2;
+
+        const translateX = effectPhase.interpolate({
+          inputRange: [0, 0.25, 0.5, 0.75, 1],
+          outputRange: [minOffset, maxOffset, maxOffset, minOffset, minOffset],
+          extrapolate: "clamp",
+        });
+
+        const translateY = effectPhase.interpolate({
+          inputRange: [0, 0.25, 0.5, 0.75, 1],
+          outputRange: [minOffset, minOffset, maxOffset, maxOffset, minOffset],
+          extrapolate: "clamp",
+        });
+
+        const scale =
+          effect.type === "star"
+            ? effectPhase.interpolate({
+                inputRange: [0, 0.5, 1],
+                outputRange: [1, 1.1, 1],
+              })
+            : glow.interpolate({
+                inputRange: [0, 1],
+                outputRange: [1, 1.08],
+              });
+
+        return (
+          <Animated.View
+            key={effect.name}
+            style={[
+              effect.type === "star"
+                ? styles.specialStar
+                : styles.specialHeartTrailing,
+              {
+                transform: [
+                  { translateX },
+                  { translateY },
+                  { scale },
+                  effect.type === "star"
+                    ? {
+                        rotate: effectPhase.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: ["0deg", "360deg"],
+                        }),
+                      }
+                    : { rotate: "0deg" },
+                ],
+              },
+            ]}
+          >
+            <Text
+              style={
+                effect.type === "star"
+                  ? styles.specialStarText
+                  : styles.specialHeartTrailingText
+              }
+            >
+              {effect.type === "star" ? "⭐" : "❤️"}
+            </Text>
+          </Animated.View>
+        );
+      })}
+    </Animated.View>
+  );
+}
+
 interface DayItem {
   date: string | null;
   day?: number;
   isCurrentMonth: boolean;
   shiftType?: string;
+  isSpecial?: boolean;
+}
+
+type CalendarEffectType = "star" | "heartTrailing";
+interface CalendarEffectProps {
+  name: string;
+  type: CalendarEffectType;
+  delay: number;
 }
 
 interface CalendarGridProps {
@@ -143,6 +282,7 @@ interface CalendarGridProps {
   getDayColor: (shiftType?: string) => string;
   getDayTextColor: (shiftType?: string) => string;
   todayDate?: string;
+  specialEffects: CalendarEffectProps[];
 }
 
 export const CalendarGrid = memo(function CalendarGrid({
@@ -155,6 +295,7 @@ export const CalendarGrid = memo(function CalendarGrid({
   getDayColor,
   getDayTextColor,
   todayDate,
+  specialEffects,
 }: CalendarGridProps) {
   return (
     <FlatList
@@ -179,17 +320,20 @@ export const CalendarGrid = memo(function CalendarGrid({
                 item.isCurrentMonth &&
                 !isActive &&
                 styles.inactiveDayCell,
+              item.isSpecial && styles.specialDayCell,
             ]}
             onPress={() => onDayPress(item.date, item.shiftType)}
             disabled={!item.isCurrentMonth || (editMode && !isActive)}
           >
-            <View
+            <AnimatedView
               style={[
                 styles.dayContent,
                 {
                   backgroundColor: isSelected
                     ? "#333"
-                    : getDayColor(item.shiftType),
+                    : item.isSpecial
+                      ? SPECIAL_COLOR
+                      : getDayColor(item.shiftType),
                   borderWidth:
                     item.isCurrentMonth && item.date === todayDate ? 2 : 0,
                   borderColor:
@@ -197,8 +341,23 @@ export const CalendarGrid = memo(function CalendarGrid({
                       ? "#1d23d7"
                       : "transparent",
                 },
+                item.isSpecial && { overflow: "visible" },
+                item.isSpecial && {
+                  shadowColor: SPECIAL_COLOR,
+                  shadowOffset: { width: 0, height: 0 },
+                  shadowOpacity: 0.9,
+                  shadowRadius: 12,
+                  elevation: 10,
+                  opacity: 0.98,
+                },
               ]}
             >
+              {item.isSpecial && (
+                <SpecialDayEffects
+                  daySize={daySize}
+                  specialEffects={specialEffects}
+                />
+              )}
               {item.isCurrentMonth && (
                 <Text
                   style={[
@@ -206,14 +365,16 @@ export const CalendarGrid = memo(function CalendarGrid({
                     {
                       color: isSelected
                         ? "#fff"
-                        : getDayTextColor(item.shiftType),
+                        : item.isSpecial
+                          ? SPECIAL_TEXT_COLOR
+                          : getDayTextColor(item.shiftType),
                     },
                   ]}
                 >
                   {item.day}
                 </Text>
               )}
-            </View>
+            </AnimatedView>
           </TouchableOpacity>
         );
       }}
